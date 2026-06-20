@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Ryino</title>
+    <link rel="icon" type="image/png" href="R.backgrond.jpg">
+    <link rel="stylesheet" href="style1.css">
+    <script src="script1.js" defer></script>
+</head>
+<body>
+    
+    <div id="main-content" class="container">
+        
+        <nav class="top-navbar">
+            <a href="About.html" class="nav-link">About</a>
+            <a href="faq.html" class="nav-link">FAQ</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <hr class="menu-separator">
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Cari judul film (contoh: Spider-Man)...">
+            <button class="btn-search">🔍 Cari</button>
+        </div>
+
+        <nav class="genre-menu">
+            <div class="menu-header">
+                <div class="menu-title">Cinema Ryino</div>
+                <div class="menu-buttons">
+                    <button id="btnLogout" class="btn-logout">🚪 Keluar</button>
+                </div>
+            </div>
+            <div class="genre-tags">
+                <a href="#" class="genre-item active">🔥 All Genres</a>
+                <a href="#" class="genre-item">🎬 Action</a>
+                <a href="#" class="genre-item">🚀 Sci-Fi</a>
+                <a href="#" class="genre-item">👻 Horror</a>
+                <a href="#" class="genre-item">🧸 Animation</a>
+            </div>
+        </nav>
+        <hr class="menu-separator">
+        
+        <div id="form-page">
+            <div class="header">
+                <h2>Daftar Film Sedang Tayang</h2>
+                <p id="sapaanUser">Silakan pilih film untuk melihat detail dan memesan tiket</p>
+            </div>
+            
+            <div class="movie-grid">
+                <div class="movie-card" data-title="Spider-Man: Beyond">
+                    <div class="card-content">
+                        <h4>Spider-Man: Beyond</h4>
+                        <p>Action / Sci-Fi</p>
+                        <video autoplay muted loop class="card-video" style="width: 100%; border-radius: 6px; pointer-events: none;">
+                            <source src="spider.mp4" type="video/mp4">
+                        </video>
+                        <span class="price">Rp 50.000</span>
+                    </div>
+                </div>
+
+                <div class="movie-card" data-title="The Conjuring 4">
+                    <div class="card-content">
+                        <h4>The Conjuring 4</h4>
+                        <p>Horror / Thriller</p>
+                        <video autoplay muted loop class="card-video" style="width: 100%; border-radius: 6px; pointer-events: none;">
+                            <source src="videoplayback.mp4" type="video/mp4">
+                        </video>
+                        <span class="price">Rp 45.000</span>
+                    </div>
+                </div>
+
+                <div class="movie-card" data-title="Dune: Part Three">
+                    <div class="card-content">
+                        <h4>Dune: Part Three</h4>
+                        <p>Sci-Fi / Adventure</p>
+                        <video autoplay muted loop class="card-video" style="width: 100%; border-radius: 6px; pointer-events: none;">
+                            <source src="dune.mp4" type="video/mp4">
+                        </video>
+                        <span class="price">Rp 60.000</span>
+                    </div>
+                </div>
+
+                <div class="movie-card" data-title="Kung Fu Panda 4">
+                    <div class="card-content">
+                        <h4>Kung Fu Panda 4</h4>
+                        <p>Animation / Comedy</p>
+                        <video autoplay muted loop class="card-video" style="width: 100%; border-radius: 6px; pointer-events: none;">
+                            <source src="panda.mp4" type="video/mp4">
+                        </video>
+                        <span class="price">Rp 40.000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="movie-detail-page" style="display: none;">
+            <div class="detail-container">
+                <div class="detail-info">
+                    <h2 id="detailTitle" style="color: #2c3e50; margin-bottom: 10px;">Judul Film</h2>
+                    <p><strong>Tema:</strong> <span id="detailTheme">-</span></p>
+                    <p><strong>Genre:</strong> <span id="detailGenre">-</span></p>
+                    <p><strong>Rating:</strong> ⭐ <span id="detailRating">-</span></p>
+                    <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+                    <img id="detailImage" class="detail-poster" src="" alt="Poster Film" style="display: none;">
+                    <p><strong>Sinopsis:</strong></p>
+                    <p id="detailSynopsis" style="color: #555; line-height: 1.6; text-align: justify;">-</p>
+                </div>
+
+                <div class="detail-form-box">
+                    <h3 style="margin-bottom: 15px; border-bottom: 2px solid #ff9800; display: inline-block;">Pesan Tiket Ini</h3>
+                    <form id="formBioskop">
+                        <input type="hidden" id="hiddenFilmTitle" value="">
+                        
+                        <div class="form-group">
+                            <label for="nama">Nama Pemesan:</label>
+                            <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="jumlah">Jumlah Tiket:</label>
+                            <input type="number" id="jumlah" min="1" max="10" placeholder="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jam">Jam Tayang:</label>
+                            <select id="jam" required>
+                                <option value="" disabled selected>Pilih Jam Tayang</option>
+                                <option value="10:00 WIB">10:00 WIB</option>
+                                <option value="13:30 WIB">13:30 WIB</option>
+                                <option value="16:00 WIB">16:00 WIB</option>
+                                <option value="19:30 WIB">19:30 WIB</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-submit">Bayar <span id="detailPriceDisplay"></span></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+     <div id="success-page" style="display: none; text-align: center;">
+            <div class="header">
+                <h2 style="color: #4caf50;">✓ Pemesanan Berhasil!</h2>
+                <p>Terima kasih telah membeli tiket di bioskop kami.</p>
+            </div>
+            <div class="ticket-box">
+                <p><strong>Nama Pemesan:</strong> <span id="tampilNama">-</span></p>
+                <p><strong>Film:</strong> <span id="tampilFilm">-</span></p>
+                <p><strong>Jam Tayang:</strong> <span id="tampilJam">-</span></p>
+                <p><strong>Jumlah Tiket:</strong> <span id="tampilJumlah">-</span></p>
+                
+                <p style="border-top: 2px dashed #4caf50; padding-top: 15px; margin-top: 15px;">
+                    <strong>Total Bayar:</strong> <span id="tampilTotalHarga" style="color: #e91e63; font-size: 1.2rem;">-</span>
+                </p>
+                
+            </div>
+            <button id="btnKembali" class="btn-submit" style="background-color: #333;">Pesan Tiket Lagi</button>
+        </div>
+
+    </div>
+
+</body>
+</html>

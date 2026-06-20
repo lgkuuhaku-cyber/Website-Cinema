@@ -1,0 +1,661 @@
+
+/* =========================================
+   VIDEO BACKGROUND
+   ========================================= */
+#bg-video {
+    position: fixed; /* Membuat video tetap di tempatnya meskipun halaman di-scroll */
+    top: 0;
+    left: 0;
+    width: 100vw; /* Mengambil 100% lebar layar (viewport width) */
+    height: 100vh; /* Mengambil 100% tinggi layar (viewport height) */
+    object-fit: cover; /* Memastikan video memenuhi layar tanpa terdistorsi/gepeng */
+    z-index: -1; /* Meletakkan video di lapisan paling belakang (di bawah form) */
+    pointer-events: none; /* Mencegah video bisa di-klik oleh kursor */
+}
+
+/* =========================================
+   PENGATURAN POSISI LOGIN WRAPPER
+   ========================================= */
+.login-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Mengambil tinggi penuh layar agar box ada di tengah persis */
+    z-index: 1; /* Memastikan form login berada di atas video */
+}
+
+/* =========================================
+   EFEK KACA (GLASSMORPHISM) UNTUK LOGIN BOX
+   ========================================= */
+.login-box {
+    /* Menggunakan warna putih semi-transparan agar video di belakangnya masih membayang */
+    background: rgba(255, 255, 255, 0.85); 
+    backdrop-filter: blur(8px); /* Memberikan efek blur/kaca yang elegan pada background video */
+    -webkit-backdrop-filter: blur(8px); /* Untuk dukungan browser Safari */
+    
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+/* =========================================
+   1. PENGATURAN BACKGROUND BERLAPIS & RESET
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    padding: 20px;
+    line-height: 1.6;
+    
+    /* LAPISAN BACKGROUND (Menggunakan R.png) 
+       rgba(255, 255, 255, 0.90) artinya warna putih dengan transparansi 90% */
+    background: linear-gradient(rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.90)), url('R.png');
+    background-size: 300px; /* Ukuran logo di background dibuat sedang */
+    background-repeat: repeat; /* Membuat logo berulang menjadi pola/pattern yang elegan */
+    background-attachment: fixed;
+    background-position: center;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   2. DESAIN HALAMAN LOGIN (BARU)
+   ========================================= */
+.login-wrapper {
+    display: flex; /* Aktifkan Flexbox */
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh; /* Mengambil hampir seluruh tinggi layar agar persis di tengah */
+}
+
+.login-box {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-logo {
+    width: 90px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.login-box h2 {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.login-box p {
+    color: #7f8c8d;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+.login-box .form-group {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.btn-login {
+    background-color: #00bcd4 !important;
+    margin-top: 10px;
+    box-shadow: 0 4px 10px rgba(0, 188, 212, 0.3) !important;
+}
+
+.btn-login:hover {
+    background-color: #0097a7 !important;
+}
+
+/* =========================================
+   3. FITUR SEARCH BAR
+   ========================================= */
+.search-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-container input {
+    flex: 1; 
+    padding: 12px 20px;
+    border: 1px solid #ced4da;
+    border-radius: 30px; 
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #fcfcfc;
+}
+
+.search-container input:focus {
+    border-color: #ff9800;
+    outline: none;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.2);
+}
+
+.btn-search {
+    background-color: #ff9800;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 4px 10px rgba(255, 152, 0, 0.2);
+}
+
+.btn-search:hover { background-color: #e68a00; }
+.btn-search:active { transform: scale(0.95); }
+
+/* =========================================
+   4. HEADER, TOMBOL NAVIGASI & MENU GENRE
+   ========================================= */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h2 {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.header p { color: #7f8c8d; font-size: 0.95rem; }
+
+.genre-menu {
+    background-color: #f8f9fa;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.menu-title {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #222;
+}
+
+.menu-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-faq-nav, .btn-logout {
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-faq-nav { background-color: #00bcd4; }
+.btn-faq-nav:hover { background-color: #0097a7; }
+
+.btn-logout { background-color: #e91e63; }
+.btn-logout:hover { background-color: #c2185b; }
+
+.genre-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.genre-item {
+    text-decoration: none;
+    color: #555;
+    background-color: #fff;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid #ced4da;
+    transition: all 0.3s ease;
+}
+
+.genre-item:hover {
+    background-color: #e2e6ea;
+    color: #000;
+}
+
+.genre-item.active {
+    background-color: #ff9800;
+    color: #fff;
+    border-color: #ff9800;
+    box-shadow: 0 3px 8px rgba(255, 152, 0, 0.3);
+}
+
+.menu-separator {
+    border: 0;
+    height: 1px;
+    background: #e0e0e0;
+    margin: 25px 0;
+}
+
+/* =========================================
+   5. PILIHAN FILM (GRID & KARTU)
+   ========================================= */
+.section-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #34495e;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #ff9800;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.movie-card {
+    display: block;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Menyembunyikan Titik Radio Button Asli */
+.movie-card input[type="radio"] { display: none; }
+
+.card-content {
+    background: #fff;
+    border: 2px solid #dee2e6;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    height: 100%;
+}
+
+.movie-card:hover .card-content {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.movie-card input[type="radio"]:checked + .card-content {
+    border-color: #ff9800;
+    background-color: #fffaf0;
+    box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.2);
+}
+
+.card-content h4 { margin: 0 0 5px 0; color: #212529; font-size: 1.05rem; }
+.card-content p { margin: 0 0 12px 0; color: #6c757d; font-size: 0.85rem; }
+
+.card-content video {
+    width: 100%;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    background-color: #000;
+    outline: none;
+}
+
+.price { display: block; font-weight: bold; color: #e91e63; font-size: 1.1rem; margin-top: 5px; }
+
+/* =========================================
+   6. FORM INPUTAN IDENTITAS
+   ========================================= */
+.form-group { margin-bottom: 20px; }
+
+label[for="username"], label[for="password"], label[for="nama"], label[for="jumlah"], label[for="jam"] {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #495057;
+}
+
+input[type="text"], input[type="password"], input[type="number"], select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    background-color: #fafafa;
+}
+
+input:focus, select:focus {
+    border-color: #ff9800;
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.15);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    margin-top: 15px;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.2);
+}
+
+.btn-submit:hover { background-color: #43a047; }
+.btn-submit:active { transform: scale(0.98); }
+
+/* =========================================
+   7. BAGIAN FAQ
+   ========================================= */
+.section-separator {
+    border: 0;
+    height: 1px;
+    background: #dee2e6;
+    margin: 40px 0 30px 0;
+}
+
+#faq-section {
+    background-color: #fbfbfc;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px dashed #ced4da;
+}
+
+.faq-header { margin-bottom: 20px; }
+.faq-header h3 { color: #2c3e50; font-size: 1.3rem; margin-bottom: 5px; }
+.faq-header p { color: #6c757d; font-size: 0.95rem; }
+
+.faq-container { display: flex; flex-direction: column; gap: 15px; }
+.faq-item {
+    background: #fff;
+    padding: 18px 20px;
+    border-left: 5px solid #00bcd4;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.faq-item h4 { margin: 0 0 8px 0; color: #343a40; font-size: 1rem; line-height: 1.4; }
+.faq-item p { margin: 0; color: #555; font-size: 0.9rem; line-height: 1.5; }
+
+/* =========================================
+   8. HALAMAN SUKSES & INVOICE TIKET
+   ========================================= */
+.ticket-box {
+    background: #fdfdfd;
+    border: 2px dashed #4caf50;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px auto 35px auto;
+    max-width: 450px;
+    text-align: left;
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.1);
+}
+
+.ticket-box p {
+    margin: 12px 0;
+    font-size: 1.05rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+.ticket-box p:last-child { border-bottom: none; padding-bottom: 0; }
+.ticket-box strong { color: #333; }
+.ticket-box span { color: #ff9800; font-weight: bold; font-size: 1.1rem; text-align: right; }
+/* =========================================
+   9. HALAMAN DETAIL FILM
+   ========================================= */
+.detail-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background: #fbfbfc;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+}
+
+.detail-info {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.detail-info p {
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.detail-form-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-top: 4px solid #4caf50;
+}
+/* Styling Khusus untuk Poster di Halaman Detail */
+.detail-poster {
+    width: 100%;
+    max-width: 250px; /* Ukuran gambar diperkecil (sebelumnya 200px) */
+    height: auto;
+    border-radius: 6px; /* Lengkungan sudut sedikit dikurangi agar proporsional */
+    margin: 10px 0 20px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .detail-container {
+        grid-template-columns: 1fr; /* Jadi satu kolom jika dibuka di HP */
+    }
+ 
+}
+/* =========================================
+   10. HALAMAN ABOUT & CONTACT
+   ========================================= */
+.section-title-box {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.section-title-box h2 {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+.section-title-box p { color: #7f8c8d; }
+
+/* ABOUT SECTION */
+.about-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+.about-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px dashed #ced4da;
+    border-top: 5px solid #ff9800;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.about-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+}
+.about-card h3 { color: #34495e; margin-bottom: 12px; font-size: 1.2rem; }
+.about-card p { color: #6c757d; font-size: 0.95rem; line-height: 1.6; }
+
+/* CONTACT SECTION */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background-color: #fbfbfc;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px dashed #ced4da;
+}
+.contact-info-item {
+    background: #fff;
+    padding: 18px;
+    border-left: 5px solid #00bcd4;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.contact-info-item h4 { margin: 0 0 5px 0; color: #343a40; font-size: 1rem; }
+.contact-info-item p { margin: 0; color: #555; font-size: 0.9rem; }
+
+.contact-form {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    background-color: #fafafa;
+    font-family: inherit;
+    resize: vertical;
+}
+textarea:focus {
+    border-color: #00bcd4;
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.15);
+}
+
+/* Navigasi Aktif Styling */
+.top-navbar .nav-link {
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+.top-navbar .nav-link:hover {
+    background-color: #f0f0f0;
+}
+.top-navbar .nav-link.active {
+    background-color: #2c3e50;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .contact-container { grid-template-columns: 1fr; }
+}
+/* =========================================
+   DESAIN BLOK FORMULIR KONTAK (UI/UX)
+   ========================================= */
+.contact-form {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Bayangan lembut */
+    border: 1px solid #e2e8f0;
+    max-width: 100%;
+}
+
+.contact-form .form-group {
+    margin-bottom: 22px;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+/* Desain Blok Input (Nama, Email, dan Pesan) */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 15px 18px; /* Memberikan ruang lega di dalam kotak agar nyaman dilihat */
+    background-color: #f8fafc; /* Warna blok abu-abu sangat muda */
+    border: 2px solid #e2e8f0; /* Garis tepi halus */
+    border-radius: 12px; /* Sudut membulat modern */
+    font-size: 1rem;
+    color: #1e293b;
+    transition: all 0.3s ease; /* Animasi transisi yang halus */
+    font-family: inherit;
+}
+
+/* Efek saat pengunjung mengklik kolom untuk mengetik (Focus State) */
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+    background-color: #ffffff; /* Latar berubah putih murni */
+    border-color: #00bcd4; /* Garis tepi berubah biru cyan */
+    box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.15); /* Cincin cahaya menyala */
+    outline: none;
+}
+
+/* Khusus area teks pesan */
+.contact-form textarea {
+    resize: vertical; /* Hanya bisa ditarik ke atas/bawah, tidak ke samping */
+    min-height: 120px; /* Tinggi standar blok pesan */
+}
+
+/* Desain Tombol Kirim */
+.contact-form .btn-submit {
+    background: linear-gradient(135deg, #00bcd4, #0284c7); /* Gradasi warna modern */
+    color: white;
+    font-size: 1.1rem;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 10px;
+}
+
+.contact-form .btn-submit:hover {
+    transform: translateY(-3px); /* Efek tombol terangkat saat disentuh kursor */
+    box-shadow: 0 8px 20px rgba(0, 188, 212, 0.3);
+}
